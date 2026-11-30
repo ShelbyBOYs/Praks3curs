@@ -3,6 +3,10 @@ using AvtoCars.Application.Interfaces;
 using AvtoCars.Application.Services;
 using AvtoCars.Infrastructure.Persistence;
 using AvtoCars.Infrastructure.Repositories;
+using AvtoCars.Application.Event;
+using AvtoCars.Application;
+using AvtoCars.domain;
+using AvtoCars.Application.Handlers;
 
 namespace AvtoCars.Api
 {
@@ -19,10 +23,16 @@ namespace AvtoCars.Api
             builder.Services.AddScoped<AddCarServices>();
             builder.Services.AddScoped<SellCarServices>();
 
+            builder.Services.AddScoped<EventPublisher>();
+            builder.Services.AddScoped<IEventHandler<CarSoldEvent>,SendSMS>();
+            builder.Services.AddScoped<IEventHandler<CarSoldEvent>,StatsHandler>();
+
+
 
             builder.Services.AddControllers();
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
+
 
             var app = builder.Build();
 
