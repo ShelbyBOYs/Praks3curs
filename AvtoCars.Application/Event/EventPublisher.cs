@@ -9,7 +9,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace AvtoCars.Application.Event
 {
-    public class EventPublisher
+    public class EventPublisher: IEventPublisher
     {
         private readonly IServiceProvider _sp;
 
@@ -18,9 +18,9 @@ namespace AvtoCars.Application.Event
             _sp = sp;
         }
 
-        public async Task Publish<CarSoldEvent>(CarSoldEvent e)
+        public async Task Publish<T>(T e)
         {
-            var handlers = _sp.GetServices<IEventHandler<CarSoldEvent>>();
+            var handlers = _sp.GetServices<IEventHandler<T>>();
             foreach (var h in handlers)
             {
                 await h.Handle(e);

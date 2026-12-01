@@ -8,7 +8,7 @@ using AvtoCars.domain;
 
 namespace AvtoCars.Application.Services
 {
-    public class AddCarServices
+    public class AddCarServices: IAddCarService
     {
         private readonly ICarRepository _carRepository;
 

@@ -1,5 +1,7 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using AvtoCars.Application.Interfaces;
 using AvtoCars.Application.Services;
+using Microsoft.AspNetCore.Mvc;
+using AvtoCars.Api.Models;
 
 
 namespace AvtoCars.Api.Controllers
@@ -9,10 +11,10 @@ namespace AvtoCars.Api.Controllers
     [Route("api/cars")]
     public class CarsController: ControllerBase
     {
-        private readonly AddCarServices _carServices;
-        private readonly SellCarServices _sellCarServices;
+        private readonly IAddCarService _carServices;
+        private readonly ISellCarService _sellCarServices;
 
-        public CarsController(AddCarServices carServices, SellCarServices sellServices)
+        public CarsController(IAddCarService carServices, ISellCarService sellServices)
         {
             _carServices = carServices;
             _sellCarServices = sellServices;
@@ -30,7 +32,7 @@ namespace AvtoCars.Api.Controllers
             await _sellCarServices.SellCar(id);
             return Ok();
         }
-        public record AddCarRequest(string VinCode, decimal Price, string Currency);
+       
 
     }
 }

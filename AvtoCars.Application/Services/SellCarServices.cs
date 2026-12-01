@@ -10,12 +10,12 @@ using AvtoCars.domain;
 namespace AvtoCars.Application.Services
 {
     
-    public class SellCarServices
+    public class SellCarServices:ISellCarService
     {
         private readonly ICarRepository _carRepository;
-        private readonly EventPublisher _publisher;
+        private readonly IEventPublisher _publisher;
 
-        public SellCarServices(ICarRepository carRepository, EventPublisher publisher)
+        public SellCarServices(ICarRepository carRepository, IEventPublisher publisher)
         {
             _carRepository = carRepository;
             _publisher = publisher;

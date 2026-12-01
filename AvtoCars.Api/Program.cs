@@ -20,10 +20,10 @@ namespace AvtoCars.Api
 
             builder.Services.AddScoped<ICarRepository, CarRepository>();
 
-            builder.Services.AddScoped<AddCarServices>();
-            builder.Services.AddScoped<SellCarServices>();
+            builder.Services.AddScoped<IAddCarService, AddCarServices>();
+            builder.Services.AddScoped<ISellCarService, SellCarServices>();
+            builder.Services.AddScoped<IEventPublisher, EventPublisher>();
 
-            builder.Services.AddScoped<EventPublisher>();
             builder.Services.AddScoped<IEventHandler<CarSoldEvent>,SendSMS>();
             builder.Services.AddScoped<IEventHandler<CarSoldEvent>,StatsHandler>();
 

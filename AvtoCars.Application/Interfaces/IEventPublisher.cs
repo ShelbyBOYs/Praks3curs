@@ -4,10 +4,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace AvtoCars.Application.Services
+namespace AvtoCars.Application.Interfaces
 {
-    public class CarServices
+    public interface IEventPublisher
     {
-
+        Task Publish<T>(T e);
     }
 }
