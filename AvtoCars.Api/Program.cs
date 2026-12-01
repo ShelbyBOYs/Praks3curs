@@ -4,7 +4,6 @@ using AvtoCars.Application.Services;
 using AvtoCars.Infrastructure.Persistence;
 using AvtoCars.Infrastructure.Repositories;
 using AvtoCars.Application.Event;
-using AvtoCars.Application;
 using AvtoCars.domain;
 using AvtoCars.Application.Handlers;
 
@@ -22,7 +21,7 @@ namespace AvtoCars.Api
 
             builder.Services.AddScoped<IAddCarService, AddCarServices>();
             builder.Services.AddScoped<ISellCarService, SellCarServices>();
-            builder.Services.AddScoped<IEventPublisher, EventPublisher>();
+            builder.Services.AddScoped(typeof(IEventPublisher<>), typeof(EventPublisher<>));
 
             builder.Services.AddScoped<IEventHandler<CarSoldEvent>,SendSMS>();
             builder.Services.AddScoped<IEventHandler<CarSoldEvent>,StatsHandler>();

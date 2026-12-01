@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using AvtoCars.Application.Event;
+﻿
 using AvtoCars.Application.Interfaces;
 using AvtoCars.domain;
 
@@ -13,9 +8,9 @@ namespace AvtoCars.Application.Services
     public class SellCarServices:ISellCarService
     {
         private readonly ICarRepository _carRepository;
-        private readonly IEventPublisher _publisher;
+        private readonly IEventPublisher<CarSoldEvent> _publisher;
 
-        public SellCarServices(ICarRepository carRepository, IEventPublisher publisher)
+        public SellCarServices(ICarRepository carRepository, IEventPublisher<CarSoldEvent> publisher)
         {
             _carRepository = carRepository;
             _publisher = publisher;

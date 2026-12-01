@@ -1,27 +1,23 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿
 using AvtoCars.Application.Interfaces;
-using Microsoft.Extensions.DependencyInjection;
+
 
 
 namespace AvtoCars.Application.Event
 {
-    public class EventPublisher: IEventPublisher
+    public class EventPublisher<T> : IEventPublisher<T>
     {
-        private readonly IServiceProvider _sp;
+        private readonly IEnumerable<IEventHandler<T>> _hendlers;
 
-        public EventPublisher(IServiceProvider sp)
+        public EventPublisher(IEnumerable<IEventHandler<T>>handlers)
         {
-            _sp = sp;
+            _hendlers = handlers;
         }
 
-        public async Task Publish<T>(T e)
+        public async Task Publish(T e)
         {
-            var handlers = _sp.GetServices<IEventHandler<T>>();
-            foreach (var h in handlers)
+            
+            foreach (var h in _hendlers)
             {
                 await h.Handle(e);
 
