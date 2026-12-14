@@ -26,6 +26,8 @@ namespace AvtoCars.Api
             builder.Services.AddScoped<IEventHandler<CarSoldEvent>,SendSMS>();
             builder.Services.AddScoped<IEventHandler<CarSoldEvent>,StatsHandler>();
 
+            builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+
 
 
             builder.Services.AddControllers();

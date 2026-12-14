@@ -9,11 +9,13 @@ namespace AvtoCars.Application.Services
     {
         private readonly ICarRepository _carRepository;
         private readonly IEventPublisher<CarSoldEvent> _publisher;
+        private readonly IUnitOfWork _unitOfWork;
 
-        public SellCarServices(ICarRepository carRepository, IEventPublisher<CarSoldEvent> publisher)
+        public SellCarServices(ICarRepository carRepository, IEventPublisher<CarSoldEvent> publisher, IUnitOfWork unitOfWork)
         {
             _carRepository = carRepository;
             _publisher = publisher;
+            _unitOfWork = unitOfWork;
         }
 
         public async Task SellCar(Guid carId)
@@ -27,7 +29,8 @@ namespace AvtoCars.Application.Services
 
             car.Sell();
 
-            await _carRepository.Save(car);
+             _carRepository.Update(car);
+            await _unitOfWork.SaveChanges();
             await _publisher.Publish(new CarSoldEvent(car.Vin));
         }
     }

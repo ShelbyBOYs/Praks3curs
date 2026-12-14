@@ -11,6 +11,6 @@ namespace AvtoCars.Application.Interfaces
     {
         Task<Car?> GetByID(Guid id);
         Task Add(Car car);
-        Task Save(Car car);
+        void Update(Car car);
     }
 }

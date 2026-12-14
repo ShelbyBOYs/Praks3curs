@@ -26,12 +26,12 @@ namespace AvtoCars.Infrastructure.Repositories
         public async Task Add(Car car)
         {
             await _context.Cars.AddAsync(car);
-            await _context.SaveChangesAsync();
+            
         }
-        public async Task Save(Car car)
+        public void Update(Car car)
         {
              _context.Update(car);
-            await _context.SaveChangesAsync();
+           
         }
 
 
