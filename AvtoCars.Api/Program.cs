@@ -1,11 +1,13 @@
-using Microsoft.EntityFrameworkCore;
+using AvtoCars.Application.Event;
+using AvtoCars.Application.Handlers;
 using AvtoCars.Application.Interfaces;
 using AvtoCars.Application.Services;
+using AvtoCars.domain;
 using AvtoCars.Infrastructure.Persistence;
 using AvtoCars.Infrastructure.Repositories;
-using AvtoCars.Application.Event;
-using AvtoCars.domain;
-using AvtoCars.Application.Handlers;
+using FluentValidation;
+using FluentValidation.AspNetCore;
+using Microsoft.EntityFrameworkCore;
 
 namespace AvtoCars.Api
 {
@@ -28,6 +30,10 @@ namespace AvtoCars.Api
 
             builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
             builder.Services.AddScoped<IGetCarService, GetCarService>();
+
+            builder.Services.AddFluentValidationAutoValidation();
+            builder.Services.AddValidatorsFromAssemblyContaining<AddCarRequestValidator>();
+
 
 
 
