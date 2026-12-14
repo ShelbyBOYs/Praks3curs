@@ -1,6 +1,7 @@
 ﻿
 using AvtoCars.Application.Interfaces;
 using AvtoCars.domain;
+using Microsoft.Extensions.Caching.Memory;
 
 namespace AvtoCars.Application.Services
 {
@@ -10,12 +11,14 @@ namespace AvtoCars.Application.Services
         private readonly ICarRepository _carRepository;
         private readonly IEventPublisher<CarSoldEvent> _publisher;
         private readonly IUnitOfWork _unitOfWork;
+        private readonly IMemoryCache _cache;
 
-        public SellCarServices(ICarRepository carRepository, IEventPublisher<CarSoldEvent> publisher, IUnitOfWork unitOfWork)
+        public SellCarServices(ICarRepository carRepository, IEventPublisher<CarSoldEvent> publisher, IUnitOfWork unitOfWork, IMemoryCache cache)
         {
             _carRepository = carRepository;
             _publisher = publisher;
             _unitOfWork = unitOfWork;
+            _cache = cache;
         }
 
         public async Task SellCar(Guid carId)
@@ -31,6 +34,7 @@ namespace AvtoCars.Application.Services
 
              _carRepository.Update(car);
             await _unitOfWork.SaveChanges();
+            _cache.Remove($"car:{car.Id}");
             await _publisher.Publish(new CarSoldEvent(car.Vin));
         }
     }

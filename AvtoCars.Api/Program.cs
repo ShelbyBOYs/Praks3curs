@@ -34,6 +34,8 @@ namespace AvtoCars.Api
             builder.Services.AddFluentValidationAutoValidation();
             builder.Services.AddValidatorsFromAssemblyContaining<AddCarRequestValidator>();
 
+            builder.Services.AddMemoryCache();
+
 
 
 
